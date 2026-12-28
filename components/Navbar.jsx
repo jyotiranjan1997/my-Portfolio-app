@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { FaBars, FaTimes, FaDownload } from "react-icons/fa";
-import { navLinks, profile } from "@/data/portfolioData";
+import { navLinks } from "../data/portfolioData";
+import ResumeLink from "./ResumeLink";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -83,14 +84,10 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <a
-          href={profile.resumeFile}
-          download
-          className="hidden md:inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-accent to-accent2 px-4 py-2 text-sm font-semibold text-ink"
-        >
+        <ResumeLink className="hidden md:inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-accent to-accent2 px-4 py-2 text-sm font-semibold text-ink">
           <FaDownload className="text-xs" />
           Resume
-        </a>
+        </ResumeLink>
 
         <button
           aria-label="Toggle menu"
@@ -123,14 +120,10 @@ export default function Navbar() {
               </li>
             ))}
             <li className="pt-2">
-              <a
-                href={profile.resumeFile}
-                download
-                className="flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-accent to-accent2 px-4 py-2.5 text-sm font-semibold text-ink"
-              >
+              <ResumeLink className="flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-accent to-accent2 px-4 py-2.5 text-sm font-semibold text-ink">
                 <FaDownload className="text-xs" />
                 Download Resume
-              </a>
+              </ResumeLink>
             </li>
           </ul>
         </div>

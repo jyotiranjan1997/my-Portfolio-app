@@ -1,5 +1,10 @@
-import { FaChevronRight, FaExternalLinkAlt } from "react-icons/fa";
-import { projects } from "@/data/portfolioData";
+import {
+  FaApple,
+  FaChevronRight,
+  FaExternalLinkAlt,
+  FaGooglePlay,
+} from "react-icons/fa";
+import { projects } from "../data/portfolioData";
 import ProjectMockup from "./ProjectMockup";
 import Reveal from "./Reveal";
 
@@ -20,6 +25,8 @@ export default function Projects() {
                   domain={project.domain}
                   theme={project.theme}
                   mockIcon={project.mockIcon}
+                  image={project.image}
+                  title={project.title}
                 />
               </div>
 
@@ -61,17 +68,32 @@ export default function Projects() {
                   ))}
                 </div>
 
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn-secondary !w-full"
-                  >
-                    {project.linkLabel || "Visit Live Site"}
-                    <FaExternalLinkAlt className="text-xs" />
-                  </a>
-                )}
+                <div className="flex flex-col gap-3 lg:flex-row">
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-secondary w-full !px-4"
+                    >
+                      {project.playLink && <FaApple />}
+                      {project.linkLabel || "Visit Live Site"}
+                      <FaExternalLinkAlt className="text-xs" />
+                    </a>
+                  )}
+                  {project.playLink && (
+                    <a
+                      href={project.playLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-secondary w-full !px-4"
+                    >
+                      <FaGooglePlay />
+                      Google Play
+                      <FaExternalLinkAlt className="text-xs" />
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           </Reveal>

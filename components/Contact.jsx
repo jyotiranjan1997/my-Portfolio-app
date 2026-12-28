@@ -8,6 +8,7 @@ import {
 } from "react-icons/fa";
 import { profile } from "@/data/portfolioData";
 import Reveal from "./Reveal";
+import ResumeLink from "./ResumeLink";
 
 export default function Contact() {
   return (
@@ -30,9 +31,9 @@ export default function Contact() {
             <a href={`mailto:${profile.email}`} className="btn-primary">
               <FaEnvelope /> Email Me
             </a>
-            <a href={profile.resumeFile} download className="btn-secondary">
+            <ResumeLink className="btn-secondary">
               <FaDownload /> Download Resume
-            </a>
+            </ResumeLink>
           </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3 max-w-2xl mx-auto text-left">

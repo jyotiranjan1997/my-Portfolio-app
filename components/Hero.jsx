@@ -1,6 +1,7 @@
 import { FaGithub, FaLinkedin, FaEnvelope, FaDownload, FaArrowRight, FaBriefcase } from "react-icons/fa";
 import { profile } from "@/data/portfolioData";
 import Reveal from "./Reveal";
+import ResumeLink from "./ResumeLink";
 
 export default function Hero() {
   return (
@@ -53,9 +54,9 @@ export default function Hero() {
                 <a href="#contact" className="btn-primary">
                   Hire Me <FaArrowRight className="text-sm" />
                 </a>
-                <a href={profile.resumeFile} download className="btn-secondary">
+                <ResumeLink className="btn-secondary">
                   <FaDownload /> Download Resume
-                </a>
+                </ResumeLink>
                 <div className="flex items-center gap-2 pl-1">
                   <a
                     href={profile.github}

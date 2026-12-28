@@ -27,7 +27,13 @@ const iconThemeMap = {
   amber: "text-amber-400",
 };
 
-export default function ProjectMockup({ domain, theme = "cyan", mockIcon }) {
+export default function ProjectMockup({
+  domain,
+  theme = "cyan",
+  mockIcon,
+  image,
+  title,
+}) {
   const Icon = mockIconMap[mockIcon] || FaGlobeAmericas;
   const isAppStore = domain === "App Store";
 
@@ -45,7 +51,14 @@ export default function ProjectMockup({ domain, theme = "cyan", mockIcon }) {
         className={`relative flex aspect-[16/10] items-center justify-center bg-gradient-to-br ${themeMap[theme]}`}
       >
         <div className="pointer-events-none absolute inset-0 bg-grid-pattern bg-[size:24px_24px] opacity-40" />
-        {isAppStore ? (
+        {image ? (
+          <img
+            src={image}
+            alt={`${title} cover image`}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+        ) : isAppStore ? (
           <div className="relative flex flex-col items-center gap-2">
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-ink shadow-lg">
               <FaApple className={`text-3xl ${iconThemeMap[theme]}`} />
